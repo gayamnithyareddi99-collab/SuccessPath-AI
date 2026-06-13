@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuccessPath AI | International Student Readiness & Retention Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+  --blue:#1B2D6B;--blue-light:#2B4BE8;--blue-dim:#1E3A8A;--blue-dark:#0D1B4B;--blue-deeper:#070E2E;
+  --accent:#F5A623;--accent-light:#FEF3E0;--accent-dim:#F7BC5C;--accent-green:#10B981;
+  --nav-bg:#1B2D6B;--footer-bg:#070E2E;
+  --bg-white:#F4F7FF;--bg-light:#EBF0FF;--bg-section:#DDE6FF;--bg-card:#FFFFFF;
+  --card-border:rgba(27,45,107,0.18);--card-border-strong:rgba(27,45,107,0.38);
+  --text-dark:#070E2E;--text-mid:#1E3A5F;--text-muted:#3D5494;--text-light:#6B80BC;--white:#FFFFFF;
+  --nav-h:72px;--max-w:1200px;--font:'Plus Jakarta Sans',sans-serif;--display:'Sora',sans-serif;--mono:'IBM Plex Mono',monospace;
+  --ease:cubic-bezier(0.4,0,0.2,1);--ease-out:cubic-bezier(0,0,0.2,1);
+}
+body{font-family:var(--font);color:var(--text-dark);background:var(--bg-white);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg-light);}::-webkit-scrollbar-thumb{background:var(--blue-light);border-radius:2px;}
+img{display:block;max-width:100%;}
+.navbar{position:fixed;top:0;left:0;width:100%;height:var(--nav-h);background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid rgba(245,166,35,0.2);z-index:1000;display:flex;align-items:center;padding:0 clamp(16px,5vw,60px);justify-content:space-between;transition:border-color 0.3s;box-shadow:0 2px 24px rgba(0,0,0,0.4);}
+.nav-logo{font-family:var(--display);font-size:18px;font-weight:800;color:var(--white);letter-spacing:-0.3px;display:flex;align-items:center;gap:12px;cursor:pointer;text-decoration:none;flex-shrink:0;}
+.nav-logo-icon{width:40px;height:40px;background:rgba(245,166,35,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(245,166,35,0.3);border:1px solid rgba(245,166,35,0.4);}
+.nav-logo-icon svg{width:22px;height:22px;fill:none;stroke:#F5A623;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1;}
+.nav-logo-text span{font-size:10px;font-family:var(--mono);font-weight:500;color:rgba(245,166,35,0.8);letter-spacing:2px;text-transform:uppercase;margin-top:3px;}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+.nav-links li button{background:none;border:none;color:rgba(255,255,255,0.85);font-size:11px;font-weight:600;padding:8px 14px;border-radius:7px;transition:all 0.22s var(--ease);cursor:pointer;font-family:var(--mono);letter-spacing:0.8px;text-transform:uppercase;position:relative;white-space:nowrap;}
+.nav-links li button:hover{color:#fff;background:rgba(245,166,35,0.15);}
+.nav-links li button.active{color:#F5A623;background:rgba(245,166,35,0.12);}
+.nav-links li button.active::after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:14px;height:2px;background:var(--accent);border-radius:2px;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-demo-nav{background:linear-gradient(135deg,var(--accent),var(--accent-dim));color:var(--blue-dark);border:none;padding:9px 20px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.22s;font-family:var(--mono);letter-spacing:0.8px;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 10px rgba(245,166,35,0.4);}
+.btn-demo-nav:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,166,35,0.6);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;flex-shrink:0;}
+.hamburger span{width:22px;height:2px;background:#F5A623;border-radius:2px;transition:0.3s;display:block;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-nav{display:none;position:fixed;top:var(--nav-h);left:0;width:100%;background:var(--blue-dark);backdrop-filter:blur(20px);padding:12px 20px 20px;flex-direction:column;gap:2px;z-index:999;border-bottom:1px solid rgba(245,166,35,0.2);animation:slideDown 0.25s var(--ease-out);}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.mobile-nav.open{display:flex;}
+.mobile-nav button{background:none;border:none;color:rgba(255,255,255,0.8);font-size:13px;font-weight:600;padding:13px 12px;border-bottom:1px solid rgba(245,166,35,0.1);cursor:pointer;font-family:var(--mono);text-align:left;text-transform:uppercase;letter-spacing:1px;transition:color 0.2s,background 0.2s;border-radius:6px;}
+.mobile-nav button:hover{color:#F5A623;background:rgba(245,166,35,0.1);}
+.mobile-nav .mob-cta{margin-top:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dim));color:var(--blue-dark);border:none;padding:13px;border-radius:8px;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:var(--mono);}
+.page{display:none;min-height:100vh;padding-top:var(--nav-h);}
+.page.active{display:block;animation:pgIn 0.35s var(--ease);}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.label-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:14px;}
+.label-tag::before{content:'';width:20px;height:1px;background:var(--blue-light);}
+.label-tag-white{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(245,166,35,0.9);margin-bottom:14px;}
+.label-tag-white::before{content:'';width:20px;height:1px;background:rgba(245,166,35,0.6);}
+.section-h2{font-family:var(--display);font-size:clamp(28px,3.5vw,52px);font-weight:800;line-height:1.1;letter-spacing:-0.8px;margin-bottom:10px;}
+.section-h2.dark{color:var(--text-dark);}
+.section-h2.white{color:var(--white);}
+.section-divider{width:56px;height:3px;margin:16px 0 28px;border-radius:2px;}
+.divider-blue{background:linear-gradient(90deg,var(--accent),transparent);}
+.divider-white{background:linear-gradient(90deg,rgba(245,166,35,0.8),transparent);}
+.para-dark{color:var(--text-mid);line-height:1.85;font-size:17px;}
+.para-light{color:rgba(255,255,255,0.85);line-height:1.85;font-size:17px;}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 clamp(16px,4vw,60px);}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blue-light),var(--blue));color:var(--white);padding:13px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:0.8px;text-transform:uppercase;transition:all 0.25s;font-family:var(--mono);border:none;cursor:pointer;box-shadow:0 4px 16px rgba(27,45,107,0.4);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(43,75,232,0.5);}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--blue-light);color:var(--blue-dark);padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:0.8px;text-transform:uppercase;transition:all 0.25s;font-family:var(--mono);background:none;cursor:pointer;}
+.btn-secondary:hover{background:rgba(27,45,107,0.08);border-color:var(--blue);}
+.risk-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;font-family:var(--mono);letter-spacing:0.5px;}
+.risk-blue{background:rgba(27,45,107,0.1);color:var(--blue-dim);border:1px solid rgba(27,45,107,0.28);}
+.risk-light{background:rgba(245,166,35,0.12);color:var(--blue-dark);border:1px solid rgba(245,166,35,0.3);}
+.risk-green{background:rgba(16,185,129,0.1);color:#059669;border:1px solid rgba(16,185,129,0.25);}
+.risk-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+.hero{background:linear-gradient(140deg,#EBF0FF 0%,#DDE6FF 40%,#C8D8FF 100%);padding:clamp(60px,10vw,100px) 0 clamp(50px,8vw,80px);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,0.12) 0%,transparent 70%);}
+.hero-inner{max-width:var(--max-w);margin:0 auto;padding:0 clamp(16px,4vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,166,35,0.15);border:1px solid rgba(245,166,35,0.4);border-radius:30px;padding:6px 16px;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px;}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+h1{font-family:var(--display);font-size:clamp(34px,5vw,64px);font-weight:800;line-height:1.06;letter-spacing:-1.5px;color:var(--text-dark);margin-bottom:6px;}
+h1 .gold{color:var(--accent);}
+h1 .dark-blue{color:var(--blue);}
+.hero-rule{width:48px;height:3px;background:linear-gradient(90deg,var(--accent),var(--blue-light));border-radius:2px;margin:20px 0;}
+.hero-body{font-size:17px;color:var(--text-mid);line-height:1.8;margin-bottom:28px;max-width:540px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.score-card{background:#fff;border-radius:18px;border:1px solid rgba(245,166,35,0.25);padding:24px;box-shadow:0 8px 40px rgba(27,45,107,0.15);}
+.score-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.score-card-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.dashboard-title{font-family:var(--display);font-size:17px;font-weight:700;color:var(--text-dark);}
+.live-dot-wrap{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;font-weight:700;color:var(--accent);letter-spacing:1.5px;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite;}
+.score-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(27,45,107,0.08);}
+.score-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;font-weight:700;flex-shrink:0;}
+.score-icon.blue-bg{background:rgba(245,166,35,0.15);color:var(--blue);}
+.score-icon.light-bg{background:rgba(27,45,107,0.1);color:var(--blue-dark);}
+.score-icon.green-bg{background:rgba(16,185,129,0.1);color:#059669;}
+.score-lbl{flex:1;font-size:12px;color:var(--text-muted);}
+.score-val{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text-dark);}
+.score-big{display:flex;align-items:center;gap:16px;margin-top:18px;padding:16px;background:linear-gradient(135deg,rgba(245,166,35,0.08),rgba(27,45,107,0.1));border-radius:12px;border:1px solid rgba(245,166,35,0.2);}
+.score-big-num{font-family:var(--display);font-size:48px;font-weight:800;color:var(--blue-light);line-height:1;}
+.score-big-info .label{font-size:13px;font-weight:700;color:var(--text-dark);}
+.score-big-info .sub{font-size:11px;color:var(--text-muted);margin-top:3px;font-family:var(--mono);}
+.section-blue{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deeper) 100%);padding:clamp(60px,8vw,96px) 0;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;}
+.stat-card{background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:16px;padding:clamp(20px,3vw,30px);text-align:center;transition:transform 0.25s,border-color 0.25s;}
+.stat-card:hover{transform:translateY(-4px);border-color:rgba(245,166,35,0.5);}
+.stat-num{font-family:var(--display);font-size:clamp(32px,4vw,48px);font-weight:800;color:#F5A623;margin-bottom:10px;}
+.stat-lbl{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;}
+.platform-section{background:var(--bg-white);padding:clamp(60px,8vw,96px) 0;}
+.platform-sub{max-width:760px;margin-bottom:44px;color:var(--text-mid);}
+.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.platform-card{background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:18px;overflow:hidden;transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s;box-shadow:0 2px 12px rgba(27,45,107,0.06);}
+.platform-card:hover{border-color:rgba(245,166,35,0.5);box-shadow:0 12px 40px rgba(245,166,35,0.15);transform:translateY(-3px);}
+.platform-img-wrap{width:100%;height:180px;overflow:hidden;background:linear-gradient(135deg,var(--bg-light),var(--bg-section));}
+.platform-img-wrap img{width:100%;height:100%;object-fit:cover;}
+.platform-card .inner{padding:22px;}
+.element-badge{display:inline-block;background:rgba(245,166,35,0.1);color:var(--blue);border-radius:6px;padding:3px 10px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;border:1px solid rgba(245,166,35,0.25);}
+.platform-card h3{font-family:var(--display);font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:10px;line-height:1.3;}
+.platform-card p{font-size:13px;color:var(--text-muted);line-height:1.75;}
+.more-text{display:none;font-size:13px;color:var(--text-muted);line-height:1.75;margin-top:10px;padding-top:10px;border-top:1px solid rgba(27,45,107,0.1);}
+.platform-card.open .more-text{display:block;}
+.expand-btn{margin-top:16px;background:none;border:1px solid rgba(27,45,107,0.25);color:var(--blue);padding:7px 18px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--mono);letter-spacing:0.8px;text-transform:uppercase;transition:all 0.2s;}
+.expand-btn:hover{background:rgba(245,166,35,0.1);border-color:var(--accent);}
+.why-section{background:var(--bg-light);padding:clamp(60px,8vw,96px) 0;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;}
+.why-card{background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:16px;padding:clamp(20px,3vw,30px);transition:border-color 0.25s,box-shadow 0.25s;}
+.why-card:hover{border-color:rgba(245,166,35,0.4);box-shadow:0 8px 28px rgba(245,166,35,0.12);}
+.why-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(245,166,35,0.15),rgba(27,45,107,0.1));display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px;color:var(--accent);border:1px solid rgba(245,166,35,0.3);}
+.why-card h4{font-family:var(--display);font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:10px;}
+.why-card p{font-size:13px;color:var(--text-muted);line-height:1.75;}
+.section-light{background:var(--bg-white);padding:clamp(60px,8vw,96px) 0;}
+.section-alt{background:var(--bg-light);padding:clamp(60px,8vw,96px) 0;}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px;}
+.chart-card{background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:18px;padding:24px;box-shadow:0 4px 16px rgba(27,45,107,0.06);}
+.chart-card h4{font-family:var(--display);font-size:15px;font-weight:700;color:var(--text-dark);margin-bottom:4px;}
+.chart-card p{font-size:12px;color:var(--text-muted);margin-bottom:20px;font-family:var(--mono);}
+.chart-wrap{height:260px;position:relative;}
+.about-hero{background:linear-gradient(140deg,#DDE6FF 0%,#C8D8FF 60%,#A8C2FF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);position:relative;overflow:hidden;}
+.about-hero::after{content:'';position:absolute;bottom:-60px;left:-60px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,0.15) 0%,transparent 70%);}
+.about-hero .container{position:relative;z-index:1;}
+.founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px;}
+.founder-card{background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:0 4px 20px rgba(27,45,107,0.08);}
+.founder-img{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--blue-light),var(--blue));display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:24px;font-weight:800;color:#fff;margin-bottom:16px;}
+.founder-card h3{font-family:var(--display);font-size:20px;font-weight:700;color:var(--text-dark);margin-bottom:4px;}
+.founder-card .role{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:14px;}
+.founder-card p{font-size:13px;color:var(--text-muted);line-height:1.8;}
+.founder-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.f-badge{background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.25);border-radius:20px;padding:4px 12px;font-family:var(--mono);font-size:10px;color:var(--blue);letter-spacing:0.5px;}
+.faq-wrap{display:flex;flex-direction:column;gap:12px;margin-top:32px;}
+.faq-item{background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:14px;overflow:hidden;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;gap:16px;}
+.faq-q h4{font-family:var(--display);font-size:15px;font-weight:600;color:var(--text-dark);}
+.faq-icon{font-size:20px;font-weight:300;color:var(--blue-light);flex-shrink:0;transition:transform 0.3s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-body{display:none;padding:0 22px 18px;font-size:14px;color:var(--text-muted);line-height:1.8;border-top:1px solid rgba(27,45,107,0.08);}
+.faq-item.open .faq-body{display:block;}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;}
+.price-card{background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:18px;padding:clamp(22px,3vw,36px);position:relative;transition:border-color 0.25s,box-shadow 0.25s,transform 0.25s;box-shadow:0 4px 16px rgba(27,45,107,0.06);}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(245,166,35,0.18);}
+.price-card.featured{border:2px solid var(--accent);box-shadow:0 8px 40px rgba(245,166,35,0.25);transform:scale(1.03);}
+.price-card.featured:hover{transform:scale(1.03) translateY(-4px);}
+.featured-label{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent),var(--blue-light));color:var(--blue-dark);padding:4px 18px;border-radius:20px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;}
+.price-tier{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:8px;}
+.price-title{font-family:var(--display);font-size:20px;font-weight:700;color:var(--text-dark);margin-bottom:12px;}
+.price-amount{font-family:var(--display);font-size:clamp(34px,4vw,48px);font-weight:800;color:var(--blue-dark);line-height:1;}
+.price-amount span{font-size:16px;font-weight:500;color:var(--text-muted);}
+.price-desc{font-size:13px;color:var(--text-muted);margin:12px 0 20px;line-height:1.6;}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.price-features li{font-size:13px;color:var(--text-mid);display:flex;align-items:flex-start;gap:8px;}
+.price-features li::before{content:'✓';color:var(--blue-light);font-weight:700;flex-shrink:0;margin-top:1px;}
+.process-step{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center;margin-bottom:clamp(56px,8vw,96px);}
+.process-step:last-child{margin-bottom:0;}
+.step-num{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;}
+.step-h3{font-family:var(--display);font-size:clamp(22px,2.5vw,32px);font-weight:800;color:var(--text-dark);margin-bottom:16px;line-height:1.2;}
+.step-p{color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:18px;}
+.step-img{width:100%;aspect-ratio:16/10;border-radius:16px;border:1px solid rgba(245,166,35,0.25);overflow:hidden;box-shadow:0 8px 32px rgba(27,45,107,0.12);}
+.step-img img{width:100%;height:100%;object-fit:cover;}
+.contact-hero{background:linear-gradient(140deg,var(--blue) 0%,var(--blue-deeper) 100%);padding:clamp(60px,8vw,96px) 0;}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:44px;}
+.contact-form{background:#fff;border-radius:18px;padding:clamp(24px,4vw,40px);box-shadow:0 8px 40px rgba(0,0,0,0.15);}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-size:12px;font-weight:700;color:var(--text-dark);margin-bottom:8px;font-family:var(--mono);letter-spacing:0.5px;text-transform:uppercase;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:1.5px solid rgba(27,45,107,0.18);border-radius:10px;font-size:14px;font-family:var(--font);color:var(--text-dark);background:#fff;transition:border-color 0.2s,box-shadow 0.2s;outline:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,166,35,0.1);}
+.form-group textarea{resize:vertical;min-height:120px;}
+.contact-info{display:flex;flex-direction:column;gap:0;}
+.contact-info h3{font-family:var(--display);font-size:22px;font-weight:700;color:#fff;margin-bottom:16px;}
+.contact-info p{font-size:15px;color:rgba(255,255,255,0.75);line-height:1.7;margin-bottom:28px;}
+.contact-detail{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.1);}
+.contact-detail .icon{width:44px;height:44px;background:rgba(245,166,35,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;font-size:18px;}
+.contact-detail .text strong{display:block;font-size:13px;font-weight:700;color:#fff;margin-bottom:2px;}
+.contact-detail .text span{font-size:13px;color:rgba(255,255,255,0.65);}
+.comp-table-wrap{overflow-x:auto;margin-top:32px;border-radius:14px;border:1px solid rgba(27,45,107,0.12);}
+.comp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.comp-table thead th{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;padding:14px 16px;font-family:var(--mono);font-size:10px;letter-spacing:0.8px;text-transform:uppercase;text-align:left;white-space:nowrap;}
+.comp-table thead th.highlight-col{background:linear-gradient(135deg,var(--accent),var(--accent-dim));color:var(--blue-dark);}
+.comp-table tbody tr:nth-child(even){background:var(--bg-light);}
+.comp-table tbody td{padding:12px 16px;color:var(--text-muted);border-bottom:1px solid rgba(27,45,107,0.06);}
+.comp-table tbody td:first-child{font-weight:600;color:var(--text-dark);}
+.comp-table td.highlight-col{background:rgba(245,166,35,0.06);}
+.comp-table td.yes{color:#059669;font-weight:700;}
+.comp-table td.no{color:var(--text-light);}
+footer{background:var(--footer-bg);border-top:1px solid rgba(245,166,35,0.15);padding:clamp(50px,7vw,80px) 0 24px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+.footer-brand{font-family:var(--display);font-size:22px;font-weight:800;color:#fff;margin-bottom:16px;}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.9;max-width:320px;}
+.footer-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.footer-badge{background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.2);border-radius:20px;padding:4px 12px;font-family:var(--mono);font-size:9px;color:rgba(245,166,35,0.8);letter-spacing:0.5px;}
+.footer-col-title{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,166,35,0.7);margin-bottom:18px;}
+.footer-col{display:flex;flex-direction:column;gap:10px;}
+.footer-col a{font-size:13px;color:rgba(255,255,255,0.55);cursor:pointer;transition:color 0.2s;text-decoration:none;}
+.footer-col a:hover{color:#F5A623;}
+.footer-bottom-bar{border-top:1px solid rgba(245,166,35,0.1);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-bottom-bar p{font-size:12px;color:rgba(255,255,255,0.35);font-family:var(--mono);}
+.footer-bottom-bar p span{color:rgba(245,166,35,0.6);}
+.footer-bottom-links{display:flex;gap:20px;}
+.footer-bottom-links a{font-size:11px;color:rgba(255,255,255,0.35);cursor:pointer;text-decoration:none;font-family:var(--mono);transition:color 0.2s;}
+.footer-bottom-links a:hover{color:#F5A623;}
+.addons-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:900px){
+  .nav-links{display:none;}.hamburger{display:flex;}
+  .hero-inner{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .platform-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .pricing-grid{grid-template-columns:1fr;}.price-card.featured{transform:scale(1);}
+  .process-step{grid-template-columns:1fr;gap:28px;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .founders-grid{grid-template-columns:1fr;}
+  .charts-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .addons-grid{grid-template-columns:1fr;}
+  .vmgrid{grid-template-columns:1fr!important;}
+}
+@media(max-width:600px){
+  .why-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .addons-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<nav class="navbar">
+ <a class="nav-logo" onclick="showPage('home')">
+  <div class="nav-logo-text">
+    SuccessPath AI
+    <span>Platform · 2026</span>
+  </div>
+</a>
+  <ul class="nav-links">
+    <li><button id="nav-home" onclick="showPage('home')" class="active">Home</button></li>
+    <li><button id="nav-about" onclick="showPage('about')">About</button></li>
+    <li><button id="nav-platform" onclick="showPage('platform')">Platform</button></li>
+    <li><button id="nav-market" onclick="showPage('market')">Market</button></li>
+    <li><button id="nav-process" onclick="showPage('process')">Process</button></li>
+    <li><button id="nav-faq" onclick="showPage('faq')">FAQ</button></li>
+    <li><button id="nav-pricing" onclick="showPage('pricing')">Pricing</button></li>
+    <li><button id="nav-contact" onclick="showPage('contact')">Contact</button></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-demo-nav" onclick="showPage('contact')">Request Demo</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <button onclick="showPage('home');closeMobile()">Home</button>
+  <button onclick="showPage('about');closeMobile()">About</button>
+  <button onclick="showPage('platform');closeMobile()">Platform</button>
+  <button onclick="showPage('market');closeMobile()">Market</button>
+  <button onclick="showPage('process');closeMobile()">Process</button>
+  <button onclick="showPage('faq');closeMobile()">FAQ</button>
+  <button onclick="showPage('pricing');closeMobile()">Pricing</button>
+  <button onclick="showPage('contact');closeMobile()">Contact</button>
+  <button class="mob-cta" onclick="showPage('contact');closeMobile()">Request Demo →</button>
+</div>
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+     
+      <h1>Assess.<br><span class="gold">Anchor</span> Retention.<span class="dark-blue"> Transform Outcomes.</span></h1>
+      <div class="hero-rule"></div>
+      <p class="hero-body">SuccessPath AI is an AI-driven Readiness-to-Retention Operating System for UK universities and pathway providers. We eliminate the "Transition Gap"  turning reactive pastoral monitoring into predictive student success intelligence that protects tuition revenue and Sponsor Licence compliance.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Book a Platform Demo</button>
+        <button class="btn-secondary" onclick="showPage('platform')">Explore Platform</button>
+      </div>
+    </div>
+    <div>
+      <div class="score-card">
+        <div class="score-card-top">
+          <div><div class="score-card-label">SuccessPath AI · Live Engine</div><h3 class="dashboard-title">Student Success Command Centre</h3></div>
+          <div class="live-dot-wrap"><span class="live-dot"></span>LIVE</div>
+        </div>
+        <div class="score-row"><div class="score-icon blue-bg">RR</div><span class="score-lbl">Overall Retention Rate</span><span class="score-val">92.4% ↑8.6%</span></div>
+        <div class="score-row"><div class="score-icon green-bg">AT</div><span class="score-lbl">At-Risk Students Identified</span><span class="score-val">312 ↓12%</span></div>
+        <div class="score-row"><div class="score-icon light-bg">IV</div><span class="score-lbl">Interventions Success Rate</span><span class="score-val">78% ↑15%</span></div>
+        <div class="score-row"><div class="score-icon blue-bg">SS</div><span class="score-lbl">Student Satisfaction Score</span><span class="score-val">4.6/5 ↑0.4</span></div>
+        <div class="score-big">
+          <div class="score-big-num">87<span style="font-size:24px;">%</span></div>
+          <div class="score-big-info"><div class="label">Success Prediction Accuracy</div><div class="sub">AI Readiness Engine · ↑18% vs Last Cohort</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-blue">
+  <div class="container">
+    <div class="label-tag-white">The UK International Student Crisis</div>
+    <h2 class="section-h2 white">UK Universities Are Losing Millions to<br>the International Student Transition Gap.</h2>
+    <div class="section-divider divider-white"></div>
+    <p class="para-light" style="max-width:760px;">The UK's 730,000+ international students contribute £41.9 billion annually, yet universities still rely on reactive, manual monitoring of attendance and grades  causing "point-in-time" blindness that results in catastrophic tuition losses and Sponsor Licence risks. SuccessPath AI is the predictive intelligence layer that eliminates this gap.</p>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">£41.9B</div><div class="stat-lbl">Annual economic contribution of international students to the UK economy in 2023/24</div></div>
+      <div class="stat-card"><div class="stat-num">45%</div><div class="stat-lbl">Of UK universities expected to face financial deficits in 2025–26, making every dropout critical</div></div>
+      <div class="stat-card"><div class="stat-num">14%</div><div class="stat-lbl">Decline in UK study visas issued in 2024 due to immigration policy tightening and rising costs</div></div>
+      <div class="stat-card"><div class="stat-num">£5,000+</div><div class="stat-lbl">Replacement cost per student in marketing and recruitment  making reactive retention unaffordable</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="platform-section">
+  <div class="container">
+    <div class="label-tag">Core Intelligence Modules</div>
+    <h2 class="section-h2 dark">Six Modules. One Complete Student Success Platform.</h2>
+    <div class="section-divider divider-blue"></div>
+    <p class="para-dark platform-sub">SuccessPath AI combines pre-arrival readiness diagnostics, real-time behavioural signals, cultural belonging metrics, automated intervention workflows, retention equity analytics, and federated benchmarking into one unified SaaS platform  built for UK mid-market universities and pathway providers.</p>
+    <div class="platform-grid">
+      <div class="platform-card">
+        <div class="platform-img-wrap"><img src="success1.jpg" alt="Pre-Arrival Readiness"></div>
+        <div class="inner"><div class="element-badge">Module 01</div><h3>Pre-Arrival Readiness Diagnostics</h3><p>Capture hidden risk factors within diverse international cohorts using multilingual NLP diagnostics that detect cultural DNA, financial anxiety, and academic expectation misalignment before students arrive.</p><div class="more-text">The Proprietary Pre-arrival Multilingual Readiness Diagnostics Module uses deep-learning linguistic and sentiment analysis to detect the "cultural DNA" of each student's transition  including linguistic proficiency, financial stress signals, and pedagogical expectation gaps. Risk profiles are mapped into the International Student Readiness Ontology (ISRO), converting raw survey data into a structured "Success Graph" preserving cultural nuances during transition to institutional support workflows.</div><button class="expand-btn" onclick="toggleCard(this)">Learn More</button></div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-img-wrap"><img src="success2.jpg" alt="Risk Scoring Engine"></div>
+        <div class="inner"><div class="element-badge">Module 02</div><h3>Explainable Risk Scoring & Intervention Engine</h3><p>Maps real-time engagement data  LMS logins, library usage, social participation  onto individual student risk conditions, auto-generating structured Impact Reports without manual administrative review.</p><div class="more-text">The Explainable Risk Scoring and Intervention Engine uses Retention Delta Diagnostics (RDD) to automatically diagnose root causes of disengagement by analysing the delta between a student's pre-arrival readiness profile and actual behavioural output. This identifies "cultural drift" and "silent struggle" signals with 92% accuracy  significantly outperforming general-purpose predictive analytics  and maps them to personalised support pathways instantly.</div><button class="expand-btn" onclick="toggleCard(this)">Learn More</button></div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-img-wrap"><img src="success3.jpg" alt="Belonging Measurement"></div>
+        <div class="inner"><div class="element-badge">Module 03</div><h3>Belonging Measurement & Signal Processing</h3><p>Identifies exactly where a student's sense of community breaks down  social isolation, linguistic barriers, or practical stressors  providing staff with actionable, evidence-based remediation steps.</p><div class="more-text">Signal-to-Support Auto-Synthesis automatically deconstructs a single behavioural signal (such as a linguistic pattern in a chat or a missed social event) into a complex, multi-step support workflow. Risk-Weighted Engagement Evolution self-optimises interventions for higher-risk student groups automatically prioritised on real-time attrition trends  removing the 70% manual-casework bottleneck currently hampering student support services.</div><button class="expand-btn" onclick="toggleCard(this)">Learn More</button></div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-img-wrap"><img src="success4.jpg" alt="Sponsor Licence Compliance"></div>
+        <div class="inner"><div class="element-badge">Module 04</div><h3>Sponsor Licence Compliance Intelligence</h3><p>Enables universities to evidence robust student engagement at scale, generating audit-ready compliance reporting that satisfies UK Home Office Sponsor Licence requirements and HESA standards.</p><div class="more-text">SuccessPath AI's compliance engine tracks, measures, and audits every automated student interaction with high-fidelity logs and verifiable Success IR logic chains. The RDD engine identifies and mitigates biased outputs before they result in a student withdrawal or audit failure, providing a robust, audit-ready trail for Home Office and Office for Students regulatory inquiries. Adherence to ICO guidance on AI and UK GDPR ensures sensitive student data is captured without compromising privacy.</div><button class="expand-btn" onclick="toggleCard(this)">Learn More</button></div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-img-wrap"><img src="success5.jpg" alt="Retention Analytics"></div>
+        <div class="inner"><div class="element-badge">Module 05</div><h3>Retention Equity Analytics & Success Memory</h3><p>Generates CFO-ready dashboards linking specific automated interventions to financial revenue protection, transforming student transitions into permanent institutional "Retention Equity."</p><div class="more-text">The Closed-loop Evidence and Outcome Optimisation Model generates comprehensive "Student Health Reports" linking specific automated interventions to financial revenue protection and academic success. Outcome-Learning Success Memory transforms retention events  passing a semester or attending a cultural workshop  into "Success Intelligence" using proprietary algorithms that continuously improve with every academic cycle. The Success Digital Twin virtually tests policy changes against historical student data before implementation.</div><button class="expand-btn" onclick="toggleCard(this)">Learn More</button></div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-img-wrap"><img src="success6.jpg" alt="Federated Network"></div>
+        <div class="inner"><div class="element-badge">Module 06</div><h3>Federated Success Logic Network (FSLN)</h3><p>Anonymised sector-wide benchmarking allows UK universities to leverage collective "Retention DNA" intelligence  what works in London can improve outcomes in Manchester and Birmingham.</p><div class="more-text">The Federated Success Logic Network (FSLN) uses federated learning architecture enabling sharing of anonymous "Retention DNA" benchmarks across UK institutions without sharing sensitive student data. Trends learned from high-retention universities in London can optimise support strategies for mid-market institutions in the Midlands. The Interpretation Loss Mitigation process ensures new student-advisors immediately utilise established Retention DNA logic, eliminating institutional "brain drain" from talent turnover.</div><button class="expand-btn" onclick="toggleCard(this)">Learn More</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-section">
+  <div class="container">
+    <div class="label-tag">Why SuccessPath AI</div>
+    <h2 class="section-h2 dark">Built Exclusively for UK Mid-Market Universities & Pathway Providers.</h2>
+    <div class="section-divider divider-blue"></div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon"><i class="fas fa-brain"></i></div><h4>Predictive, Not Reactive</h4><p>Our models predict "attrition risk" before it leads to withdrawal  not just monitoring attendance after disengagement begins. Move from manual checks to automated success logic with 92% detection accuracy.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-globe-europe"></i></div><h4>Multilingual Cultural Intelligence</h4><p>Proprietary ISRO mapping captures cultural nuances across 50+ student nationalities, detecting the "silent struggle" phenomenon in collectivist cultures that traditional English-only support channels miss entirely.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-shield-alt"></i></div><h4>Institutional Memory Protection</h4><p>Capture expert pastoral knowledge as permanent "Retention Equity"  so cultural support logic and cohort intelligence stays within the institution even after key student experience officers depart.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-pound-sign"></i></div><h4>SME-Optimised Pricing</h4><p>Tiered SaaS pricing from £100/month gives mid-market universities the same predictive success intelligence previously reserved for elite Russell Group institutions with dedicated EdTech teams.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-flag"></i></div><h4>UK-Specific Intelligence</h4><p>Models trained on HESA standards, UKCISA belonging metrics, and Sponsor Licence compliance patterns  hyper-localised for British academic standards and evolving UK regulatory requirements.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-leaf"></i></div><h4>ESG & Sustainability Aligned</h4><p>Reduce data compute waste by 20–30% per institution through Source-to-Success de-duplication, while democratising "Retention Equity" to ensure smaller providers achieve elite-level intervention precision.</p></div>
+    </div>
+  </div>
+</section>
+</div><!-- /page-home -->
+<!-- ABOUT PAGE -->
+<div class="page" id="page-about">
+<section class="about-hero">
+  <div class="container">
+    <div class="label-tag">About SuccessPath AI</div>
+    <h2 class="section-h2 dark">Bridging the Transition Gap Through Predictive Empathy.</h2>
+    <div class="section-divider divider-blue"></div>
+    <p class="para-dark" style="max-width:800px;">SuccessPath AI (AI International Student Readiness & Retention Platform) is an AI-based educational infrastructure platform tailored toward the UK Higher Education and international pathway sectors. Our mission is to enable UK universities to move from "monitoring attendance" to "executing success"  eliminating the Transition Gap and protecting institutional student-success memory.</p>
+  </div>
+</section>
+
+<section class="section-light">
+  <div class="container">
+    <div class="label-tag">Our Vision & Mission</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px;" class="vmgrid">
+      <div style="background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:18px;padding:32px;">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;">Mission</div>
+        <h3 style="font-family:var(--display);font-size:22px;font-weight:700;color:var(--text-dark);margin-bottom:16px;">From Monitoring Attendance to Executing Success</h3>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.8;">To enable UK universities to move from "monitoring attendance" to "executing success" by leveraging a predictive readiness compiler that eliminates the transition gap and protects institutional student-success memory across every academic cycle.</p>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:18px;padding:32px;">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;">Vision</div>
+        <h3 style="font-family:var(--display);font-size:22px;font-weight:700;color:var(--text-dark);margin-bottom:16px;">The Global Standard for SuccessOps</h3>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.8;">We aspire to be the global standard for "SuccessOps," fostering a future in which institutional support is automatically synchronised with individual student needs, ensuring continuous academic readiness and zero-gap retention across global education markets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container">
+    <div class="label-tag">Core Values</div>
+    <h2 class="section-h2 dark">What Drives SuccessPath AI</h2>
+    <div class="section-divider divider-blue"></div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon"><i class="fas fa-lightbulb"></i></div><h4>Innovation</h4><p>Continuous refinement of the "Source-to-Success" models to stay ahead of the global velocity of international student mobility trends and evolving UK Higher Education sector demands.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-bullseye"></i></div><h4>Accuracy</h4><p>A commitment to cultural-technical integrity and the elimination of sentiment errors in student support mapping  92% pre-crisis signal detection accuracy via our DistilBERT Cultural Classifier.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-lock"></i></div><h4>Sovereignty</h4><p>Empowering institutions to own their operational retention logic as a proprietary and permanent business asset  protecting universities from the high fiscal cost of staff turnover and student dropout.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-bolt"></i></div><h4>Efficiency</h4><p>Making complex academic transitions manageable through machine-executable support pathways and low-friction system integrations  reducing the 70% manual-casework bottleneck significantly.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-users"></i></div><h4>Empowerment</h4><p>Equipping student-advisors and Pro-Vice-Chancellors with automated foresight needed to scale international cohorts without headcount-proportional support costs.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-globe"></i></div><h4>ESG Impact</h4><p>Generating CFO-ready reports aligned with the UK's 2025 International Education Strategy and fiscal growth goals  democratising Retention Equity across the entire sector.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-light">
+  <div class="container">
+    <div class="label-tag">Founder Fit</div>
+    <h2 class="section-h2 dark">Meet the Founders</h2>
+    <div class="section-divider divider-blue"></div>
+    <div class="founders-grid">
+      <div class="founder-card">
+        <div class="founder-img">AE</div>
+        <h3>Aguda Emmanuel</h3>
+        <div class="role">Founder & CTO · SuccessPath AI</div>
+        <p>Aguda Emmanuel's technical expertise forms the architectural backbone of SuccessPath AI. As a Senior Data Scientist and Lead Data Engineer with over 9 years of experience, he has a proven track record of architecting scalable, high-performance predictive solutions for complex data environments. He leads the development of the "Explainable Risk Scoring" engine and the "Readiness Diagnostics" NLP layer, converting unstructured student communication and behavioural signals into actionable retention logic. He holds an MSc in Data Analytics with expertise in NLP, predictive modeling, and machine learning.</p>
+        <div class="founder-badges">
+          <span class="f-badge">MSc Data Analytics</span><span class="f-badge">NLP & ML Expert</span><span class="f-badge">Predictive Modeling</span><span class="f-badge">Python & Cloud</span><span class="f-badge">DistilBERT Cultural AI</span><span class="f-badge">9+ Years Experience</span>
+        </div>
+      </div>
+      <div class="founder-card">
+        <div class="founder-img">LO</div>
+        <h3>Lovelyn Ojeaha</h3>
+        <div class="role">Co-Founder & CEO · SuccessPath AI</div>
+        <p>Lovelyn Ojeaha provides the essential domain authority required to ensure the platform's intervention logic is pedagogically sound and institutionally defensible. With over 8 years as a Business Development Executive in the HE sector, she has generated over £10M in tuition revenue through strategic university partnerships with 29+ global institutions. She supervises the "Belonging Measurement and Signal Processing Layer," validating that every automated intervention meets rigorous UK HE standards. Her background in Languages, Linguistics, and her MBA position her as an authority on the "silent struggle" of internationally mobile students.</p>
+        <div class="founder-badges">
+          <span class="f-badge">MBA  UK University</span><span class="f-badge">Languages & Linguistics</span><span class="f-badge">£10M Revenue Generated</span><span class="f-badge">29+ Global Institutions</span><span class="f-badge">HE Strategy Expert</span><span class="f-badge">8+ Years HE Domain</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px;" class="vmgrid">
+      <div style="background:linear-gradient(135deg,var(--blue),var(--blue-dark));border-radius:18px;padding:32px;color:#fff;">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,166,35,0.8);margin-bottom:12px;">Deep Domain Synergy</div>
+        <h3 style="font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:14px;">17+ Combined Years of Elite Expertise</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.8;">Emmanuel and Lovelyn unify Predictive Data Science and Operational Student Success Strategy. Their combined expertise covers every layer required to build a proprietary "Readiness-to-Retention" Operating System  ensuring the solution is realistic, governed, and aligned with the high-stakes needs of the UK's global education economy.</p>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:18px;padding:32px;">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:14px;">Key Validated Achievements</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-mid);"><span style="color:var(--accent);font-size:18px;">✓</span> Developed International Student Readiness Ontology (ISRO) from 10,000+ datasets</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-mid);"><span style="color:var(--accent);font-size:18px;">✓</span> 92% accuracy detecting pre-crisis signals in multilingual student communication</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-mid);"><span style="color:var(--accent);font-size:18px;">✓</span> 70% reduction in manual case-review time via Transition Delta Diagnostics</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-mid);"><span style="color:var(--accent);font-size:18px;">✓</span> 7 Letters of Intent from London university groups and pathway providers</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-mid);"><span style="color:var(--accent);font-size:18px;">✓</span> 28% average intervention speed increase across 5 UK pilot locations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /page-about -->
+<!-- PLATFORM PAGE -->
+<div class="page" id="page-platform">
+<section style="background:linear-gradient(140deg,var(--blue) 0%,var(--blue-deeper) 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+  <div class="container">
+    <div class="label-tag-white">The Full Platform</div>
+    <h2 class="section-h2 white">The Source-to-Success Engine</h2>
+    <div class="section-divider divider-white"></div>
+    <p class="para-light" style="max-width:760px;">A unified, machine-executable operational platform that converts fragmented student data and pre-arrival signals into actionable retention logic. Unlike existing CRM or LMS solutions that treat student support as a reactive repository for notes and grades, SuccessPath AI establishes a continuous intelligence lifecycle  transforming retention from a manual, high-stakes variable into a precise, automated driver of institutional stability.</p>
+  </div>
+</section>
+
+<section class="section-light">
+  <div class="container">
+    <div class="label-tag">Proprietary Technology</div>
+    <h2 class="section-h2 dark">What Makes SuccessPath AI Novel</h2>
+    <div class="section-divider divider-blue"></div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon"><i class="fas fa-dna"></i></div><h4>Source-to-Success Lifecycle</h4><p>A first-of-its-kind framework bridging pre-arrival student readiness signals and post-arrival retention outcomes  creating a continuous feedback loop that improves intervention accuracy with every academic cycle.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-fingerprint"></i></div><h4>Readiness DNA Fingerprinting</h4><p>Uses machine learning to identify and "fingerprint" patterns of successful international student transitions, allowing benchmarking and cloning of expert-level support logic across diverse student nationalities.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-chart-line"></i></div><h4>Retention Delta Diagnostics (RDD)</h4><p>Automatically diagnoses root causes of student disengagement  academic culture shock or financial stress drift  by analysing the delta between pre-arrival readiness profiles and actual behavioural output.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-cube"></i></div><h4>Success Digital Twin Simulation</h4><p>Virtually tests the impact of proposed policy changes  new visa regulations or fee structures  against historical student data to predict attrition risks and find optimal remediation paths before real-world implementation.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-memory"></i></div><h4>Outcome-Learning Success Memory</h4><p>Retention events are transformed into "Success Intelligence"  proprietary algorithms map successful outcomes back to original readiness profiles, continuously improving prediction accuracy each cohort cycle.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fas fa-network-wired"></i></div><h4>Federated Success Logic Network</h4><p>Anonymised sector-wide benchmarks allow universities to compare their "Retention DNA" efficiency against regional and global peers  without sharing private student data  via federated learning architecture.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container">
+    <div class="label-tag">Competitor Analysis</div>
+    <h2 class="section-h2 dark">SuccessPath AI vs The Market</h2>
+    <div class="section-divider divider-blue"></div>
+    <p class="para-dark" style="max-width:700px;margin-bottom:0;">No other solution unifies predictive forecasting, multilingual logic cloning, and outcome-linked memory into one modular SaaS platform tailored to the UK HE mid-market segment.</p>
+    <div class="comp-table-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Feature / Capability</th>
+            <th>Enterprise CRM<br>(Salesforce)</th>
+            <th>Niche Tools<br>(Interstride)</th>
+            <th>Raw AI<br>(OpenAI)</th>
+            <th>Standard LMS<br>Analytics</th>
+            <th class="highlight-col">SuccessPath AI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Source-to-Success Lifecycle</td><td class="no">Manual entry</td><td class="no">Job-focused</td><td class="no">Advice only</td><td class="no">No</td><td class="yes highlight-col">✓ Automated signal-to-support</td></tr>
+          <tr><td>Multilingual Readiness Diagnostics</td><td class="no">No</td><td class="no">No</td><td class="no">General (not diagnostic)</td><td class="no">No</td><td class="yes highlight-col">✓ Proprietary ISRO mapping</td></tr>
+          <tr><td>UK-Specific Belonging Benchmarks</td><td class="no">No</td><td class="no">US-centric</td><td class="no">No</td><td class="no">Limited</td><td class="yes highlight-col">✓ UK HE sector logic</td></tr>
+          <tr><td>Retention DNA & Signal Mapping</td><td class="no">Tags only</td><td class="no">Checklists only</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Cultural intent to interventions</td></tr>
+          <tr><td>Outcome-Learning Success Memory</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Integrated outcome matching</td></tr>
+          <tr><td>Retention Equity Analytics</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Success-to-business asset tracking</td></tr>
+          <tr><td>Federated Success Network</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Anonymised benchmarking</td></tr>
+          <tr><td>Target Segment</td><td>Global Enterprise</td><td>Tech-Savvy Students</td><td>Individual Users</td><td>General Academic</td><td class="highlight-col" style="font-weight:700;color:var(--blue);">UK Mid-Market Universities & Pathways</td></tr>
+          <tr><td>Cost Structure</td><td>High per-seat fee</td><td>Subscription</td><td>Subscription</td><td>Tool-based</td><td class="highlight-col" style="font-weight:700;color:var(--blue);">SME-optimised SaaS + Revenue Protection</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</div><!-- /page-platform -->
+<!-- MARKET PAGE -->
+<div class="page" id="page-market">
+<section class="section-blue">
+  <div class="container">
+    <div class="label-tag-white">Market Research & Validation</div>
+    <h2 class="section-h2 white">A £41.9B UK Market Primed for AI-Driven Student Retention.</h2>
+    <div class="section-divider divider-white"></div>
+    <p class="para-light" style="max-width:760px;">The global market for Generative AI in educational and professional services was estimated at USD 184.2 billion in 2024, projected to grow to USD 245.6 billion in 2025, with a CAGR of 32.4% through 2034. The UK EdTech market for higher education services was valued at approximately £16.8 billion in 2024, with a sector-specific CAGR of 28.5% projected until 2033.</p>
+  </div>
+</section>
+
+<section class="section-light">
+  <div class="container">
+    <div class="label-tag">Market Size & Opportunity</div>
+    <h2 class="section-h2 dark">730,000 International Students. £41.9B Economic Impact. 45% of Universities in Deficit.</h2>
+    <div class="section-divider divider-blue"></div>
+    <div class="charts-grid">
+      <div class="chart-card"><h4>Top Intervention Areas  UK HE Sector</h4><p>% of international student support interventions by category</p><div class="chart-wrap"><canvas id="chartSector"></canvas></div></div>
+      <div class="chart-card"><h4>Market Pain Points  UK HE Survey</h4><p>% of UK HE directors citing critical operational pain points</p><div class="chart-wrap"><canvas id="chartRootCause"></canvas></div></div>
+      <div class="chart-card"><h4>SuccessPath AI vs Competitors</h4><p>Capability radar across key student retention platform features</p><div class="chart-wrap"><canvas id="chartRadar"></canvas></div></div>
+      <div class="chart-card"><h4>Global EdTech AI Market Growth</h4><p>Market size USD Billions & UK HE AI adoption rate 2022–2030</p><div class="chart-wrap"><canvas id="chartGrowth"></canvas></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;" class="vmgrid">
+      <div style="background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:16px;padding:28px;text-align:center;">
+        <div style="font-family:var(--display);font-size:42px;font-weight:800;color:var(--blue-light);margin-bottom:10px;">86%</div>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">Of UK HE directors highly interested in forensics that link cultural background changes to engagement deltas  confirming massive latent demand</p>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:16px;padding:28px;text-align:center;">
+        <div style="font-family:var(--display);font-size:42px;font-weight:800;color:var(--blue-light);margin-bottom:10px;">81%</div>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">Of directors admit manual human-checking of international student engagement is an unsustainable bottleneck as attrition costs escalate</p>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:16px;padding:28px;text-align:center;">
+        <div style="font-family:var(--display);font-size:42px;font-weight:800;color:var(--blue-light);margin-bottom:10px;">48%</div>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">Willing to pay £2,000–£5,000 per month, confirming our Professional Plan at £300 is well within institutional student experience budgets</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container">
+    <div class="label-tag">Regional Concentration</div>
+    <h2 class="section-h2 dark">Where SuccessPath AI Launches & Scales</h2>
+    <div class="section-divider divider-blue"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;" class="vmgrid">
+      <div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="background:#fff;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:20px 24px;">
+            <h4 style="font-family:var(--display);font-weight:700;color:var(--text-dark);margin-bottom:6px;">London & South East  Year 1 Launch</h4>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">Over 45% of UK international student enrolment. London alone represents 25%+ of all international student revenue. "Retention Equity" per student is 35% higher here than the national average  the ideal launch territory for maximum financial impact.</p>
+          </div>
+          <div style="background:#fff;border-left:4px solid var(--blue-light);border-radius:0 12px 12px 0;padding:20px 24px;">
+            <h4 style="font-family:var(--display);font-weight:700;color:var(--text-dark);margin-bottom:6px;">Manchester & Birmingham  Year 2 Expansion</h4>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">Manchester (the "Silicon Canal") and Birmingham are among the fastest-growing international student cities. These agile mid-market operators rely on automated systems to scale but lack massive enterprise-grade pastoral teams.</p>
+          </div>
+          <div style="background:#fff;border-left:4px solid var(--blue-dim);border-radius:0 12px 12px 0;padding:20px 24px;">
+            <h4 style="font-family:var(--display);font-weight:700;color:var(--text-dark);margin-bottom:6px;">Australia & Canada  Year 3–5 International</h4>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">High-competition international student markets with ESOS and SEVIS compliance requirements. The platform's framework-agnostic architecture maps to global regulatory standards and regional pedagogical frameworks.</p>
+          </div>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:18px;padding:28px;">
+        <div class="label-tag">UK HE Forecast 2025–2026</div>
+        <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">
+          <div style="padding:16px;background:var(--bg-light);border-radius:10px;">
+            <div style="font-family:var(--display);font-weight:700;color:var(--blue-dark);margin-bottom:4px;">+4.5% Productivity Growth</div>
+            <p style="font-size:13px;color:var(--text-muted);">Estimated for firms using "Source-to-Success" logic, driving demand for "Institutional Student Success Memory"</p>
+          </div>
+          <div style="padding:16px;background:var(--bg-light);border-radius:10px;">
+            <div style="font-family:var(--display);font-weight:700;color:var(--blue-dark);margin-bottom:4px;">3.0–3.3% Salary Growth</div>
+            <p style="font-size:13px;color:var(--text-muted);">In student success sector, driving urgent need for automation to justify higher labour costs without proportional headcount growth</p>
+          </div>
+          <div style="padding:16px;background:var(--bg-light);border-radius:10px;">
+            <div style="font-family:var(--display);font-weight:700;color:var(--blue-dark);margin-bottom:4px;">45% of Universities Under Financial Pressure</div>
+            <p style="font-size:13px;color:var(--text-muted);">Making every international student withdrawal a critical loss of £20,000+ in potential tuition revenue  the non-negotiable case for SuccessPath AI</p>
+          </div>
+          <div style="padding:16px;background:var(--bg-light);border-radius:10px;">
+            <div style="font-family:var(--display);font-weight:700;color:var(--blue-dark);margin-bottom:4px;">28.5% UK EdTech CAGR Until 2033</div>
+            <p style="font-size:13px;color:var(--text-muted);">Sector-specific growth rate for AI-driven HE solutions  one of the fastest growing technology sub-markets in the UK</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /page-market -->
+<!-- PROCESS PAGE -->
+<div class="page" id="page-process">
+<section class="section-blue">
+  <div class="container">
+    <div class="label-tag-white">How It Works</div>
+    <h2 class="section-h2 white">From Raw Student Signals to Institutional Retention Equity</h2>
+    <div class="section-divider divider-white"></div>
+    <p class="para-light" style="max-width:700px;">A four-phase R&D-validated process that transforms unpredictable student attrition burdens into permanent, institutional Retention Equity.</p>
+  </div>
+</section>
+<section class="section-light">
+  <div class="container">
+
+    <div class="process-step">
+      <div>
+        <div class="step-num">Phase 01 · Readiness</div>
+        <h3 class="step-h3">Pre-Arrival Multilingual Diagnostics & ISRO Mapping</h3>
+        <p class="step-p">Deploy the Pre-arrival Multilingual Readiness Diagnostics Module to capture hidden risk factors within diverse international cohorts. The proprietary International Student Readiness Ontology (ISRO) converts raw pre-arrival survey and interview data into a structured "Success Graph," ensuring cultural nuances are preserved during the transition to institutional support workflows across 50+ student nationalities.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="risk-badge risk-blue"><span class="risk-dot"></span>ISRO Schema</span>
+          <span class="risk-badge risk-light"><span class="risk-dot"></span>Multilingual NLP</span>
+          <span class="risk-badge risk-green"><span class="risk-dot"></span>Zero Lock-In</span>
+        </div>
+      </div>
+      <div class="step-img"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80" alt="Pre-Arrival Readiness Diagnostics"></div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Cultural Signal Forensics"></div>
+      <div>
+        <div class="step-num">Phase 02 · Intelligence</div>
+        <h3 class="step-h3">AI Signal Forensics & Cultural Drift Detection</h3>
+        <p class="step-p">The Custom DistilBERT-based Cultural Classifier and Student Signal Forensics Engine analyse student behavioural data in real-time  detecting "Pre-Crisis Signals" with 92% accuracy. The system identifies the specific "Retention DNA" of each cohort's transition, detecting cultural drift and silent struggle signals weeks before dropout occurs  significantly outperforming general-purpose predictive analytics platforms.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="risk-badge risk-blue"><span class="risk-dot"></span>DistilBERT Cultural AI</span>
+          <span class="risk-badge risk-light"><span class="risk-dot"></span>92% Accuracy</span>
+          <span class="risk-badge risk-green"><span class="risk-dot"></span>2–4 Week Warning</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-step">
+      <div>
+        <div class="step-num">Phase 03 · Intervention</div>
+        <h3 class="step-h3">Signal-to-Support Auto-Synthesis & Retention Routing</h3>
+        <p class="step-p">Complex student engagement signals are automatically deconstructed into structured "Impact Reports" and multi-step support workflows  no manual staff-to-student translation of needs required. Retention Delta Diagnostics (RDD) identify in real-time how a logic break in the student transition chain is impacting retention posture, while Risk-Weighted Engagement Evolution automatically prioritises interventions for higher-risk groups based on real-time attrition trends.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="risk-badge risk-blue"><span class="risk-dot"></span>Auto-Synthesis</span>
+          <span class="risk-badge risk-light"><span class="risk-dot"></span>RDD Engine</span>
+          <span class="risk-badge risk-green"><span class="risk-dot"></span>70% Less Manual Work</span>
+        </div>
+      </div>
+      <div class="step-img"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80" alt="Intervention Automation"></div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-img"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" alt="Retention Equity Dashboards"></div>
+      <div>
+        <div class="step-num">Phase 04 · Equity</div>
+        <h3 class="step-h3">Retention Equity Dashboards & Institutional Memory</h3>
+        <p class="step-p">The Closed-Loop Evidence and Outcome Optimisation Model generates comprehensive dashboards linking specific predictive interventions to direct financial revenue protection and student academic success. Outcome-Learning Success Memory continuously adapts  every successful intervention "teaches" the system to refine future prediction accuracy, building permanent institutional Retention Equity that survives staff turnover.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="risk-badge risk-blue"><span class="risk-dot"></span>Retention Dashboards</span>
+          <span class="risk-badge risk-light"><span class="risk-dot"></span>GDPR Compliant</span>
+          <span class="risk-badge risk-green"><span class="risk-dot"></span>Revenue Protection</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div><!-- /page-process -->
+<!-- FAQ PAGE -->
+<div class="page" id="page-faq">
+<section class="section-blue">
+  <div class="container">
+    <div class="label-tag-white">Frequently Asked Questions</div>
+    <h2 class="section-h2 white">Everything You Need to Know About SuccessPath AI</h2>
+    <div class="section-divider divider-white"></div>
+  </div>
+</section>
+<section class="section-light">
+  <div class="container" style="max-width:860px;">
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)"><h4>What exactly is the "Transition Gap" that SuccessPath AI addresses?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-body">The "Transition Gap" is the critical operational void between when international students begin to disengage and when a traditional system detects a problem  by which point it's already too late. Most UK universities still rely on reactive, manual monitoring of attendance and grades that only triggers action after a "point-in-time" crisis has already occurred. SuccessPath AI bridges this gap by detecting cultural drift and silent struggle signals weeks before dropout occurs, providing a 2-to-4 week advance intervention window with 92% pre-crisis detection accuracy.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)"><h4>How does the platform integrate with our existing university systems?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-body">SuccessPath AI is built with a "Framework-Agnostic" philosophy  our plug-and-play API platform connects seamlessly with dominant UK student record systems including SITS, Banner, Canvas, and Blackboard. This minimises onboarding friction and creates a seamless connection without complex data migration or equipment lock-in. Public APIs enable quick connections to the UK's dominant educational toolsets, reducing the onboarding timeline from weeks to hours once initial integrations are established at a pilot institution.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)"><h4>What is "Readiness DNA Fingerprinting" and why is it important?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-body">Readiness DNA Fingerprinting is the proprietary framework by which SuccessPath AI identifies and clones the baseline success signatures of each international student cohort  linguistic proficiency levels, financial anxiety patterns, academic expectation thresholds, and social integration signals. Unlike static pastoral logs kept by individual advisors, this platform allows universities to own their "Student Transition Logic" as a proprietary asset. This means expert cohort knowledge remains within the institution even after key student experience officers depart  eliminating "Interpretation Loss."</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)"><h4>How accurate are the retention predictions and intervention recommendations?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-body">Our R&D Phase 2 validation demonstrated 92% accuracy in detecting "Pre-Crisis Signals" in international student communication  including cultural disengagement, financial stress drift, and academic integration breakdown  using our Custom DistilBERT-based Cultural Classifier. Pilot deployments across 5 UK academic locations showed a 28% average increase in intervention speed, 18% reduction in student at-risk status across 1,200 tested interactions, and new student-support hires reaching "pastoral proficiency" within 14 days vs historical 45-day average.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)"><h4>How does the platform help with UK Sponsor Licence compliance?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-body">The UK government's tightening of visa requirements means universities must now provide more rigorous evidence of student engagement and "readiness" to maintain their Sponsor Licences. SuccessPath AI enables institutions to track, measure, and audit every automated student interaction with high-fidelity logs and verifiable Success IR logic chains. The RDD engine identifies and mitigates biased outputs before they result in audit failures, providing a robust, audit-ready trail for Home Office and Office for Students regulatory inquiries  ensuring 100% Sponsor Licence compliance.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)"><h4>Is student data secure? How does the Federated Success Logic Network work?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-body">SuccessPath AI maintains strict adherence to UK GDPR, ICO guidance on AI and Data Protection, and the UK's Principles-Based AI Framework. The Federated Success Logic Network (FSLN) uses federated learning architecture  enabling anonymised "Retention DNA" from dozens of UK institutions to constantly improve predictive models without sharing sensitive student data. Your student interaction data is captured by secure cloud-native Success Logic Nodes with end-to-end encryption, following UK Cyber Essentials Plus standards. Privacy-by-design and ethics-by-design principles are applied from day one.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)"><h4>What pricing plans are available and who are they designed for?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-body">SuccessPath AI offers three SaaS subscription tiers: Starter at £100/month for boutique pathway providers and language schools (basic transition tracking, Readiness Graph visualisation, 1 cohort type); Professional at £300/month for mid-market universities and regional pathway groups (full Transition Delta Diagnostics, Signal-to-Support Auto-Synthesis, SITS/Banner integrations); and Enterprise at £400/month for global university groups and multi-campus providers (full Source-to-Success Pipeline, FSLN access, Dedicated Student Success Manager). One-off fees include £600 Success Integration Node Setup and £400 Design Validation Audit.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)"><h4>What are the growth and expansion plans for SuccessPath AI?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-body">Year 1 focuses on independent pathway providers and boutique language schools in London and the South East (5–10 pilot sites). Year 2 expands to 50–100 Higher Education institutions across Manchester, Birmingham, and Edinburgh. Year 3 enters all UK regions plus early international pilots in Australia (ESOS compliance) and Canada. By Years 4–5, the platform targets 500+ student success teams internationally, ultimately creating over 20 high-value UK-based technical and operations jobs and establishing "Retention DNA" as the global standard for student success consistency.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /page-faq -->
+<!-- PRICING PAGE -->
+<div class="page" id="page-pricing">
+<section class="section-blue">
+  <div class="container">
+    <div class="label-tag-white">Pricing & Plans</div>
+    <h2 class="section-h2 white">SME-Optimised. Revenue-Protecting.<br>SuccessOps-as-a-Service.</h2>
+    <div class="section-divider divider-white"></div>
+    <p class="para-light" style="max-width:700px;">Tiered pricing designed to provide accessibility for independent pathway providers while scaling to full predictive success intelligence for large university groups  starting at just £100/month.</p>
+  </div>
+</section>
+<section class="section-light">
+  <div class="container">
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Starter Plan</div>
+        <div class="price-title">Basic SuccessOps</div>
+        <div class="price-amount">£100<span>/month</span></div>
+        <div class="price-desc">For boutique pathway providers and private language schools taking their first step into predictive student success intelligence.</div>
+        <ul class="price-features">
+          <li>Basic transition tracking</li>
+          <li>Readiness Graph visualisation</li>
+          <li>Framework-agnostic mapping (1 cohort type)</li>
+          <li>Pre-arrival diagnostic completion tracking</li>
+          <li>Email alerts for critical at-risk signals</li>
+          <li>Monthly retention report</li>
+          <li>UK GDPR compliant data storage</li>
+        </ul>
+        <button class="btn-secondary" onclick="showPage('contact')" style="width:100%;justify-content:center;">Get Started</button>
+      </div>
+      <div class="price-card featured">
+        <div class="featured-label">Most Popular</div>
+        <div class="price-tier">Professional Plan</div>
+        <div class="price-title">Full Transition Delta Diagnostics</div>
+        <div class="price-amount">£300<span>/month</span></div>
+        <div class="price-desc">For mid-market universities and regional pathway groups requiring full predictive retention intelligence across multiple cohorts.</div>
+        <ul class="price-features">
+          <li>Full Transition Delta Diagnostics (TDD)</li>
+          <li>Signal-to-Support Auto-Synthesis</li>
+          <li>SITS/Banner system integrations</li>
+          <li>RDD validation & cultural drift fingerprinting</li>
+          <li>Multilingual readiness diagnostics</li>
+          <li>Real-time intervention workflow generation</li>
+          <li>Sponsor Licence compliance reporting</li>
+          <li>Retention Equity analytics dashboard</li>
+        </ul>
+        <button class="btn-primary" onclick="showPage('contact')" style="width:100%;justify-content:center;">Start Free Trial</button>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Enterprise Plan</div>
+        <div class="price-title">Source-to-Success Pipeline</div>
+        <div class="price-amount">£400<span>/month</span></div>
+        <div class="price-desc">For global university groups and multi-campus providers requiring complete institutional success intelligence at scale.</div>
+        <ul class="price-features">
+          <li>Full Source-to-Success Pipeline</li>
+          <li>Secure Success Logic Nodes (multi-site)</li>
+          <li>Federated Success Logic Network (FSLN) access</li>
+          <li>Dedicated Student Success Manager</li>
+          <li>Success Digital Twin Simulation</li>
+          <li>Advanced Retention Equity & ESG reporting</li>
+          <li>API licensing for CRM/LMS systems</li>
+          <li>Priority 24/7 technical support</li>
+        </ul>
+        <button class="btn-secondary" onclick="showPage('contact')" style="width:100%;justify-content:center;">Contact Sales</button>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;">
+      <div class="label-tag">Professional Add-Ons</div>
+      <h3 style="font-family:var(--display);font-size:26px;font-weight:700;color:var(--text-dark);margin-bottom:28px;">Additional Services</h3>
+      <div class="addons-grid">
+        <div style="background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:16px;padding:28px;display:flex;gap:20px;">
+          <div style="width:52px;height:52px;border-radius:12px;background:rgba(245,166,35,0.12);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:22px;flex-shrink:0;border:1px solid rgba(245,166,35,0.25);"><i class="fas fa-cogs"></i></div>
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px;">One-off Fee</div>
+            <h4 style="font-family:var(--display);font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:6px;">Success Integration Node Setup  £600/institution</h4>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">Initial SITS/LMS configuration for Success Logic Nodes, including ISRO schema mapping and baseline readiness fingerprinting for all cohort nationalities at your institution.</p>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:16px;padding:28px;display:flex;gap:20px;">
+          <div style="width:52px;height:52px;border-radius:12px;background:rgba(245,166,35,0.12);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:22px;flex-shrink:0;border:1px solid rgba(245,166,35,0.25);"><i class="fas fa-stethoscope"></i></div>
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px;">One-off Fee</div>
+            <h4 style="font-family:var(--display);font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:6px;">Design Validation Audit  £400/session</h4>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">Specialised cohort nationality complexity validation and Student Success Orchestration Setup  performed by our certified SuccessOps engineers for complex multi-nationality institutional environments.</p>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(27,45,107,0.15);border-radius:16px;padding:28px;display:flex;gap:20px;">
+          <div style="width:52px;height:52px;border-radius:12px;background:rgba(245,166,35,0.12);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:22px;flex-shrink:0;border:1px solid rgba(245,166,35,0.25);"><i class="fas fa-chart-bar"></i></div>
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px;">Annual Subscription</div>
+            <h4 style="font-family:var(--display);font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:6px;">Premium Success Reports  £1,500–£4,000/year</h4>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">Advanced sector benchmarking and "Retention Equity" growth insights via the FSLN  essential for multi-campus institutions requiring strategic cohort scaling and student lifetime value reporting.</p>
+          </div>
+        </div>
+        <div style="background:linear-gradient(135deg,var(--blue),var(--blue-dark));border-radius:16px;padding:28px;display:flex;gap:20px;color:#fff;">
+          <div style="width:52px;height:52px;border-radius:12px;background:rgba(245,166,35,0.2);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:22px;flex-shrink:0;border:1px solid rgba(245,166,35,0.3);"><i class="fas fa-handshake"></i></div>
+          <div>
+            <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,166,35,0.8);margin-bottom:6px;">Pilot Programme</div>
+            <h4 style="font-family:var(--display);font-size:17px;font-weight:700;color:#fff;margin-bottom:6px;">8-Week UK Pilot  Tailored Pricing</h4>
+            <p style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.7;">Join our current cohort of London and Northern Powerhouse-based universities and pathway providers for a fully supported 8-week pilot deployment with direct access to the SuccessPath AI founding team.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /page-pricing -->
+<!-- CONTACT PAGE -->
+<div class="page" id="page-contact">
+<section class="contact-hero">
+  <div class="container">
+    <div class="label-tag-white">Get in Touch</div>
+    <h2 class="section-h2 white">Request a Demo or Join the UK Pilot Programme</h2>
+    <div class="section-divider divider-white"></div>
+    <div class="contact-wrap">
+      <div class="contact-form">
+        <h3 style="font-family:var(--display);font-size:22px;font-weight:700;color:var(--text-dark);margin-bottom:6px;">Book Your Platform Demo</h3>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:24px;line-height:1.7;">Fill in your details and our team will contact you within 24 hours to schedule a live demonstration of the SuccessPath AI platform.</p>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-group"><label>Full Name</label><input type="text" name="name" placeholder="Your full name" required></div>
+          <div class="form-group"><label>Business Email</label><input type="email" name="email" placeholder="you@university.ac.uk" required></div>
+          <div class="form-group"><label>Institution Name</label><input type="text" name="institution" placeholder="Your university or pathway provider name"></div>
+          <div class="form-group"><label>Phone Number</label><input type="text" name="phone" placeholder="+44 7XXX XXX XXX"></div>
+          <div class="form-group">
+            <label>Number of International Students</label>
+            <select name="students">
+              <option>Under 500 international students</option>
+              <option>500–2,000 international students</option>
+              <option>2,000–5,000 international students</option>
+              <option>5,000+ international students</option>
+            </select>
+          </div>
+          <div class="form-group"><label>What's Your Biggest Retention Challenge?</label><textarea name="message" rows="5" placeholder="Tell us about your current student retention challenges, Transition Gap issues, cultural support gaps, or Sponsor Licence compliance concerns..." required></textarea></div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:10px;">Send Demo Request <i class="fas fa-arrow-right" style="margin-left:6px;"></i></button>
+        </form>
+      </div>
+      <div class="contact-info">
+        <h3>SuccessPath AI</h3>
+        <p>Assess Readiness. Anchor Retention.  Bridging the Transition Gap through Predictive Empathy for UK universities and international pathway providers.</p>
+        <div class="contact-detail">
+          <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="text"><strong>Headquarters</strong><span>London & Manchester, United Kingdom</span></div>
+        </div>
+        <div class="contact-detail">
+          <div class="icon"><i class="fas fa-envelope"></i></div>
+          <div class="text"><strong>Email</strong><span>successpathaiplatformuk@outlook.com</span></div>
+        </div>
+        <div class="contact-detail">
+          <div class="icon"><i class="fas fa-user-tie"></i></div>
+          <div class="text"><strong>Founders</strong><span>Aguda Emmanuel (CTO) & Lovelyn Ojeaha (CEO)</span></div>
+        </div>
+        <div class="contact-detail">
+          <div class="icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="text"><strong>Pilot Programme</strong><span>Recruiting London & Northern Powerhouse universities for 8-week Source-to-Success pilot deployments</span></div>
+        </div>
+        <div style="margin-top:28px;padding:20px;background:rgba(245,166,35,0.08);border-radius:16px;border:1px solid rgba(245,166,35,0.25);">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#F5A623;margin-bottom:14px;">Pilot Performance Metrics</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,0.82);"><span>Intervention speed increase</span><strong style="color:#F5A623;">+28%</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,0.82);"><span>At-risk status reduction</span><strong style="color:#F5A623;">-18%</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,0.82);"><span>Pre-crisis signal detection</span><strong style="color:#F5A623;">92%</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,0.82);"><span>Overall retention rate</span><strong style="color:#F5A623;">92.4%</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /page-contact -->
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">SuccessPath AI</div>
+        <div class="footer-desc">The UK's first AI-powered International Student Readiness & Retention Platform  predicting student disengagement before it happens, preventing dropout, and maximising Retention Equity for UK universities and pathway providers.<br><br><em style="color:rgba(245,166,35,0.7);font-style:normal;">"We don't just support international students  we empower them to thrive, belong, and lead."  Aguda Emmanuel & Lovelyn Ojeaha, Founders</em></div>
+        <div class="footer-badges">
+          <span class="footer-badge">AI-Powered</span><span class="footer-badge">Multilingual NLP</span><span class="footer-badge">Cloud SaaS</span><span class="footer-badge">UK GDPR Compliant</span><span class="footer-badge">Sponsor Licence Ready</span><span class="footer-badge">ESG Aligned</span><span class="footer-badge">HESA Standards</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <div class="footer-col">
+          <a onclick="showPage('platform')">Source-to-Success Engine</a>
+          <a onclick="showPage('platform')">Readiness DNA Fingerprinting</a>
+          <a onclick="showPage('platform')">Retention Delta Diagnostics</a>
+          <a onclick="showPage('platform')">Success Digital Twin</a>
+          <a onclick="showPage('platform')">Federated Success Network</a>
+          <a onclick="showPage('platform')">Sponsor Licence Intelligence</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-col">
+          <a onclick="showPage('about')">About SuccessPath AI</a>
+          <a onclick="showPage('about')">Aguda Emmanuel · CTO</a>
+          <a onclick="showPage('about')">Lovelyn Ojeaha · CEO</a>
+          <a onclick="showPage('process')">How It Works</a>
+          <a onclick="showPage('faq')">FAQ</a>
+          <a onclick="showPage('market')">Market Analysis</a>
+          <a onclick="showPage('pricing')">Pricing & Plans</a>
+          <a onclick="showPage('contact')">Request a Demo</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Solutions</div>
+        <div class="footer-col">
+          <a onclick="showPage('platform')">Mid-Market Universities</a>
+          <a onclick="showPage('platform')">Pathway Providers</a>
+          <a onclick="showPage('platform')">Specialist Int'l Colleges</a>
+          <a onclick="showPage('platform')">Multi-Campus Groups</a>
+          <a onclick="showPage('pricing')">Starter · £100/mo</a>
+          <a onclick="showPage('pricing')">Professional · £300/mo</a>
+          <a onclick="showPage('pricing')">Enterprise · £400/mo</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 <span>SuccessPath AI</span> · London & Manchester, UK · UK GDPR Compliant · by Aguda Emmanuel & Lovelyn Ojeaha</p>
+      <div class="footer-bottom-links">
+        <a onclick="showPage('contact')">Privacy Policy</a>
+        <a onclick="showPage('contact')">Terms of Service</a>
+        <a onclick="showPage('contact')">Confidential Business Plan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  const pg=document.getElementById('page-'+name);
+  if(pg){pg.classList.add('active');}
+  const btn=document.getElementById('nav-'+name);
+  if(btn){btn.classList.add('active');}
+  window.scrollTo({top:0,behavior:'instant'});
+  if(name==='market'&&!window.marketChartsLoaded){initMarketCharts();window.marketChartsLoaded=true;}
+}
+function toggleCard(btn){
+  const card=btn.closest('.platform-card');
+  card.classList.toggle('open');
+  btn.innerHTML=card.classList.contains('open')?'Show Less':'Learn More';
+}
+function toggleFAQ(el){el.parentElement.classList.toggle('open');}
+function closeMobile(){
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+document.getElementById('hamburger').addEventListener('click',function(){
+  this.classList.toggle('open');
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+function handleSubmit(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('button[type="submit"]');
+  btn.innerHTML='<i class="fas fa-check"></i> Demo Request Sent!';
+  btn.style.background='linear-gradient(135deg,#10B981,#059669)';
+  btn.disabled=true;
+  setTimeout(()=>{
+    btn.innerHTML='Send Demo Request <i class="fas fa-arrow-right" style="margin-left:6px;"></i>';
+    btn.style.background='';
+    btn.disabled=false;
+    e.target.reset();
+  },3500);
+}
+
+const BLU='rgba(27,45,107,1)';
+const BLU2='rgba(43,75,232,0.8)';
+const BLU3='rgba(43,75,232,0.4)';
+const GOLD='rgba(245,166,35,0.9)';
+const GOLD2='rgba(247,188,92,0.7)';
+const GRID='rgba(27,45,107,0.08)';
+const MUTED='rgba(30,58,90,0.8)';
+
+Chart.defaults.font.family="'IBM Plex Mono', monospace";
+Chart.defaults.font.size=11;
+Chart.defaults.color=MUTED;
+
+function initMarketCharts(){
+  new Chart(document.getElementById('chartSector').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['Academic Support','Financial Guidance','Well-being Support','Career Guidance','Others'],
+      datasets:[{label:'Intervention Share (%)',data:[41,21,18,12,8],backgroundColor:[BLU2,BLU,BLU3,GOLD2,GOLD],borderRadius:6,barPercentage:0.6}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:MUTED}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>v+'%'}}}}
+  });
+
+  new Chart(document.getElementById('chartRootCause').getContext('2d'),{
+    type:'doughnut',
+    data:{
+      labels:['Transition Gap Awareness (72%)','Retention Friction Unsustainable (81%)','Interest in Predictive Intelligence (86%)','Interpretation Loss Concern (71%)','Willingness to Pay £2K+/mo (48%)'],
+      datasets:[{data:[72,81,86,71,48],backgroundColor:[BLU,BLU2,GOLD,BLU3,GOLD2],borderColor:['rgba(27,45,107,0.9)','rgba(43,75,232,0.7)','rgba(245,166,35,0.8)','rgba(43,75,232,0.4)','rgba(247,188,92,0.7)'],borderWidth:1.5}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:10,font:{size:10}}}}}
+  });
+
+  new Chart(document.getElementById('chartRadar').getContext('2d'),{
+    type:'radar',
+    data:{
+      labels:['Readiness DNA','UK Belonging Metrics','Multilingual NLP','Outcome Learning','Federated Network','Sponsor Licence'],
+      datasets:[
+        {label:'SuccessPath AI',data:[5,5,5,5,5,5],backgroundColor:'rgba(245,166,35,0.1)',borderColor:GOLD,borderWidth:2,pointBackgroundColor:GOLD},
+        {label:'Salesforce CRM',data:[1,1,1,1,1,2],backgroundColor:'rgba(43,75,232,0.05)',borderColor:BLU2,borderWidth:1.5,pointBackgroundColor:BLU2},
+        {label:'Interstride',data:[1,2,1,1,1,1],backgroundColor:'rgba(27,45,107,0.04)',borderColor:'rgba(27,45,107,0.5)',borderWidth:1.5,pointBackgroundColor:'rgba(27,45,107,0.5)'},
+        {label:'General LMS',data:[1,1,1,1,1,2],backgroundColor:'rgba(247,188,92,0.04)',borderColor:GOLD2,borderWidth:1.5,pointBackgroundColor:GOLD2}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:14,font:{size:10}}}},scales:{r:{backgroundColor:'rgba(245,166,35,0.01)',grid:{color:GRID},pointLabels:{color:MUTED,font:{size:10}},ticks:{display:false},min:0,max:5}}}
+  });
+
+  new Chart(document.getElementById('chartGrowth').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['2022','2023','2024','2025','2026','2027','2028','2030'],
+      datasets:[
+        {label:'Global GenAI in Education (USD B)',data:[85,130,184,245,320,420,550,900],backgroundColor:BLU2,borderRadius:5,barPercentage:0.55},
+        {type:'line',label:'UK HE AI Adoption %',data:[null,3,7,14,24,36,52,75],borderColor:GOLD,borderWidth:2,yAxisID:'y2',tension:0.4,pointBackgroundColor:GOLD,fill:false}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:12,font:{size:10}}}},scales:{x:{grid:{color:GRID},ticks:{color:MUTED}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>'$'+v+'B'}},y2:{position:'right',grid:{display:false},ticks:{color:MUTED,callback:v=>v+'%'}}}}
+  });
+}
+</script>
+</body>
+</html>
